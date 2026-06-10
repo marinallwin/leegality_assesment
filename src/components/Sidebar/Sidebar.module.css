@@ -1,0 +1,163 @@
+.overlay {
+  background: rgba(0, 0, 0, 0.35);
+  border: none;
+  cursor: pointer;
+  display: none;
+  inset: var(--header-height) 0 0 0;
+  position: fixed;
+  z-index: 40;
+}
+
+@media (max-width: 1023px) {
+  .overlay {
+    display: block;
+  }
+}
+
+.sidebar {
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-border-light);
+  flex-shrink: 0;
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  padding: 20px 18px;
+  position: sticky;
+  top: var(--header-height);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  width: 260px;
+  z-index: 50;
+}
+
+.open {
+  transform: translateX(0);
+}
+
+.sidebarSearch {
+  align-items: center;
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 0 12px;
+}
+
+.searchIcon {
+  color: var(--color-placeholder);
+  height: 16px;
+  width: 16px;
+}
+
+.sidebarSearchInput {
+  border: none;
+  flex: 1;
+  font-size: 14px;
+  outline: none;
+  padding: 10px 0;
+}
+
+.section {
+  margin-bottom: 28px;
+}
+
+.sectionTitle {
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkboxLabel {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+}
+
+.checkbox {
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  height: 16px;
+  width: 16px;
+}
+
+.checkboxText {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.noResults {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-style: italic;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.priceInputs {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 12px;
+}
+
+.priceInput {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.priceInput:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.applyBtn {
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  width: 100%;
+}
+
+.applyBtn:hover {
+  background: var(--color-primary-hover);
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    position: sticky;
+    transform: translateX(0);
+  }
+
+  .sidebar:not(.open) {
+    display: none;
+  }
+
+  .open {
+    display: block;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    height: calc(100vh - var(--header-height));
+    left: 0;
+    position: fixed;
+    top: var(--header-height);
+  }
+}

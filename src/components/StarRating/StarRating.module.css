@@ -1,0 +1,26 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.value {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.rating.md .value {
+  font-size: 15px;
+}
+
+.rating.lg .value {
+  font-size: 16px;
+}
